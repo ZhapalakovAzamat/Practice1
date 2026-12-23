@@ -1,13 +1,17 @@
 package com.example.mytopic
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -16,48 +20,31 @@ import mytopic.shared.generated.resources.article_long_desc
 import mytopic.shared.generated.resources.article_short_desc
 import mytopic.shared.generated.resources.article_title
 import mytopic.shared.generated.resources.bg_compose_background
+import mytopic.shared.generated.resources.ic_task_completed
+import mytopic.shared.generated.resources.nice_work
+import mytopic.shared.generated.resources.task_completed
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun ComposeArticleApp(modifier: Modifier = Modifier) {
-    ArticleCard(
-        title = stringResource(Res.string.article_title),
-        shortDescription = stringResource(Res.string.article_short_desc),
-        longDescription = stringResource(Res.string.article_long_desc),
-        imagePainter = painterResource(Res.drawable.bg_compose_background),
-        modifier = modifier
-    )
-}
-
-@Composable
-private fun ArticleCard(
-    title: String,
-    shortDescription: String,
-    longDescription: String,
-    imagePainter: Painter,
-    modifier: Modifier = Modifier
-) {
-    Column(modifier = modifier) {
+fun TaskCompletedScreen(modifier: Modifier = Modifier) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Image(
-            painter = imagePainter,
-            contentDescription = null,
-            modifier = Modifier.fillMaxWidth()
+            painter = painterResource(Res.drawable.ic_task_completed),
+            contentDescription = null
         )
         Text(
-            text = title,
-            fontSize = 24.sp,
-            modifier = Modifier.padding(16.dp)
+            text = stringResource(Res.string.task_completed),
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
         )
         Text(
-            text = shortDescription,
-            textAlign = TextAlign.Justify,
-            modifier = Modifier.padding(horizontal = 16.dp)
-        )
-        Text(
-            text = longDescription,
-            textAlign = TextAlign.Justify,
-            modifier = Modifier.padding(16.dp)
+            text = stringResource(Res.string.nice_work),
+            fontSize = 16.sp
         )
     }
 }
